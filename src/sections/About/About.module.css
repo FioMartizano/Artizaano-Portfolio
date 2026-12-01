@@ -170,6 +170,9 @@
 .cardWrap,
 .showcase {
     grid-area: 1 / 1;
+}
+
+.cardWrap {
     width: min(480px, 100%);
 }
 
@@ -183,8 +186,10 @@
    WORK PREVIEW (no window, just the work)
 ================================ */
 
-/* GSAP fades this in when a card is opened */
+/* GSAP fades this in when a card is opened.
+   A bit wider than the business card so the text does not stack up. */
 .showcase {
+    width: min(640px, 100%);
     visibility: hidden;
     opacity: 0;
 }
@@ -197,7 +202,7 @@
     text-align: center;
 }
 
-/* the picture / stickers / type piece area */
+/* the picture / cards / stickers / type piece area */
 .frame {
     position: relative;
     width: 100%;
@@ -218,9 +223,24 @@
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 
+/* a single screenshot keeps its own shape: never cropped */
+.frameImage {
+    aspect-ratio: auto;
+    display: flex;
+    justify-content: center;
+}
+
+.frameImage img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: min(54vh, 440px);
+    object-fit: contain;
+}
+
 .showcaseText {
     margin: 0;
-    max-width: 44ch;
+    max-width: 64ch;
     font-size: 0.85rem;
     line-height: 1.6;
 }
@@ -257,7 +277,7 @@
     color: var(--color-paper);
 }
 
-/* ---- Stickers: a loose pile, nothing around it ---- */
+/* ---- Stickers and screen cards: a loose pile, nothing around it ---- */
 
 /* soft purple glow behind the pile, like the glow under the business card */
 .frameLoose::before {
@@ -276,17 +296,28 @@
     inset: 0;
 }
 
-/* x, y, w, rotation and stacking come from the data in About.tsx */
+/* OUTER box: sets the position and size, catches the pointer, and never
+   moves. Because the hit area stays put, hovering stays steady and you do
+   not have to pinpoint a spot. x, y, w, rotation and stacking come from the
+   data in About.tsx. */
 .sticker {
     position: absolute;
     left: var(--x);
     top: var(--y);
     width: var(--w);
     z-index: var(--z, 1);
+    cursor: pointer;
+}
 
+/* the hovered one rises above the rest */
+.sticker:hover {
+    z-index: 20;
+}
+
+/* INNER layer: this is the part that tilts and scales */
+.stickerInner {
     rotate: var(--r);
     scale: 1;
-    cursor: pointer;
     filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
 
     transition:
@@ -299,8 +330,7 @@
     animation-delay: calc(300ms + var(--i, 0) * 90ms);
 }
 
-.sticker:hover {
-    z-index: 20;
+.sticker:hover .stickerInner {
     rotate: 0deg;
     scale: 1.12;
 }
@@ -327,11 +357,30 @@
     box-shadow: none;
 }
 
-.sticker .missing {
+.stickerInner .missing {
     height: auto;
     aspect-ratio: 1;
     border-radius: 20px;
     background: rgba(14, 14, 18, 0.85);
+}
+
+/* screen cards: same pile, but with rounded corners and a soft shadow */
+.cardItem .stickerInner {
+    filter: none;
+}
+
+.frame .cardItem img {
+    border-radius: 12px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+}
+
+.cardItem:hover .stickerInner {
+    scale: 1.06;
+}
+
+.cardItem .stickerInner .missing {
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
 }
 
 
@@ -611,9 +660,12 @@
         order: 0;
     }
 
-    .cardWrap,
-    .showcase {
+    .cardWrap {
         width: min(420px, 100%);
+    }
+
+    .showcase {
+        width: min(560px, 100%);
     }
 }
 
@@ -641,7 +693,7 @@
         transition: none;
     }
 
-    .sticker {
+    .stickerInner {
         animation: none;
         transition: none;
     }

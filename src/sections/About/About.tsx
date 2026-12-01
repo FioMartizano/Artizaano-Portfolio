@@ -29,22 +29,28 @@ const FULL: Bounds = { x: 0, y: 0, w: 1, h: 1 };
 
 /* ================================
    WHAT I DO: EDIT THIS PART
-   Click a card and its preview opens on the left.
+   Click a card and its work opens on the right, in place of the
+   business card.
 
-   Put your files in the /public/showcase folder. Paths starting with "/"
-   point into /public, so "/showcase/stickers/sticker-1.png" is
-   public/showcase/stickers/sticker-1.png. If a file is missing, the preview
-   shows a dashed "add this file" box instead of breaking the page.
+   Images can be imported from src/assets (like the stickers below) or live
+   in /public/showcase and be referenced as "/showcase/name.png". If a
+   /public file is missing, the preview shows a dashed "add this file" box
+   instead of breaking the page.
 
    Media types:
-     { type: "image",       src, alt }
-     { type: "stickers",    images: [{ src, alt, x, y, w, rotate }] }
+     { type: "image",       src, alt }                   one screenshot, never cropped
+     { type: "cards",       images: [{ src, alt, x, y, w, rotate }] }   up to 3
+     { type: "stickers",    images: [{ src, alt, x, y, w, rotate }] }   4 to 5
      { type: "type-motion", lines: ["..."], accent? }   typing animation
-     { type: "figma",       url }                        a Figma share link
+     { type: "figma",       url }                        live Figma embed (slow)
      { type: "video",       src, poster? }               looping, muted
+
+   For "cards" and "stickers": x / y are the left / top edge and w is the
+   width, all as a % of the preview box. rotate is the tilt in degrees and
+   z is the stacking order (higher sits on top).
 ================================ */
 
-type Sticker = {
+type Placed = {
     src: string;
     alt: string;
     /** Left edge, % of the preview box */
@@ -62,7 +68,8 @@ type Sticker = {
 type Media =
     | { type: "image"; src: string; alt: string }
     | { type: "video"; src: string; poster?: string }
-    | { type: "stickers"; images: Sticker[] }
+    | { type: "cards"; images: Placed[] }
+    | { type: "stickers"; images: Placed[] }
     | { type: "type-motion"; lines: string[]; accent?: number }
     | { type: "figma"; url: string };
 
@@ -80,9 +87,45 @@ const likes: Like[] = [
         note: "making interfaces feel obvious",
         caption:
             "A flow I designed in Figma, from rough wireframes to polished screens.",
-        // To embed the live file instead of an image, use:
-        // media: { type: "figma", url: "https://www.figma.com/design/XXXX/your-file" },
-        media: { type: "figma", url: "https://www.figma.com/proto/qjq8t65y85LOijSfQx6r6p/Subdiverse?node-id=26-73&p=f&t=SFFuZ9xbQmeCuMyT-1&scaling=scale-down&content-scaling=responsive&page-id=13%3A2&starting-point-node-id=26%3A73" },
+        // Export up to 3 frames from Figma as PNG and drop them in
+        // public/showcase (or import them from src/assets like the stickers).
+        media: {
+            type: "cards",
+            images: [
+                {
+                    src: "/showcase/ui-1.png",
+                    alt: "UI screen 1",
+                    x: 2,
+                    y: 10,
+                    w: 54,
+                    rotate: -6,
+                    z: 1,
+                },
+                {
+                    src: "/showcase/ui-2.png",
+                    alt: "UI screen 2",
+                    x: 44,
+                    y: 2,
+                    w: 54,
+                    rotate: 6,
+                    z: 2,
+                },
+                {
+                    src: "/showcase/ui-3.png",
+                    alt: "UI screen 3",
+                    x: 24,
+                    y: 38,
+                    w: 54,
+                    rotate: -2,
+                    z: 3,
+                },
+            ],
+        },
+        // The live Figma file, one click away, without slowing the page down
+        link: {
+            href: "https://www.figma.com/proto/qjq8t65y85LOijSfQx6r6p/Subdiverse?node-id=26-73&p=f&t=SFFuZ9xbQmeCuMyT-1&scaling=scale-down&content-scaling=responsive&page-id=13%3A2&starting-point-node-id=26%3A73",
+            label: "OPEN IN FIGMA",
+        },
     },
     {
         title: "MOTION DESIGN",
@@ -105,50 +148,52 @@ const likes: Like[] = [
                 {
                     src: sticker1,
                     alt: "Artizaano sticker 1",
-                    x: 4,
-                    y: 6,
-                    w: 34,
+                    x: 3,
+                    y: 2,
+                    w: 30,
                     rotate: -9,
                     z: 2,
                 },
                 {
                     src: sticker2,
                     alt: "Artizaano sticker 2",
-                    x: 33,
-                    y: 2,
-                    w: 34,
-                    rotate: 6,
+                    x: 35,
+                    y: 0,
+                    w: 30,
+                    rotate: 5,
                     z: 3,
                 },
                 {
                     src: sticker3,
                     alt: "Artizaano sticker 3",
-                    x: 62,
-                    y: 10,
-                    w: 32,
-                    rotate: -5,
+                    x: 67,
+                    y: 4,
+                    w: 30,
+                    rotate: -6,
                     z: 1,
                 },
                 {
+                    
+                    // the "GEARED UP" one: bigger and in the middle
                     src: sticker4,
                     alt: "Artizaano sticker 4",
-                    x: 12,
-                    y: 50,
-                    w: 34,
-                    rotate: 8,
-                    z: 4,
+                    x: 20,
+                    y: 40,   // was 52, a smaller number moves it up
+                    w: 48,
+                    rotate: -4,
+                    z: 6,
+
                 },
                 {
                     src: sticker5,
                     alt: "Artizaano sticker 5",
-                    x: 50,
-                    y: 48,
-                    w: 36,
-                    rotate: -10,
+                    x: 66,
+                    y: 40,
+                    w: 32,
+                    rotate: 8,
                     z: 5,
                 },
             ],
-
         },
     },
     {
@@ -287,28 +332,42 @@ function PreviewVideo({ src, poster }: { src: string; poster?: string }) {
 }
 
 /**
- * A pile of stickers at different angles. Each one straightens and pops
- * forward on hover (see .sticker in the CSS).
+ * A pile of stickers or screen cards at different angles. Each one
+ * straightens and pops forward on hover.
+ *
+ * The outer box never moves (it only catches the pointer), and only the
+ * inner layer tilts and scales. That is what keeps hovering steady: if the
+ * box under your cursor moved, the hover would flicker on and off near its
+ * edges.
  */
-function StickerPile({ images }: { images: Sticker[] }) {
+function Pile({
+    images,
+    variant,
+}: {
+    images: Placed[];
+    variant: "stickers" | "cards";
+}) {
     return (
         <div className={styles.pile}>
-            {images.map((sticker, index) => (
+            {images.map((item, index) => (
                 <div
-                    className={styles.sticker}
-                    key={sticker.src}
+                    className={`${styles.sticker} ${variant === "cards" ? styles.cardItem : ""
+                        }`}
+                    key={item.src}
                     style={
                         {
-                            "--x": `${sticker.x}%`,
-                            "--y": `${sticker.y}%`,
-                            "--w": `${sticker.w}%`,
-                            "--r": `${sticker.rotate}deg`,
-                            "--z": sticker.z ?? index + 1,
+                            "--x": `${item.x}%`,
+                            "--y": `${item.y}%`,
+                            "--w": `${item.w}%`,
+                            "--r": `${item.rotate}deg`,
+                            "--z": item.z ?? index + 1,
                             "--i": index,
                         } as CSSProperties
                     }
                 >
-                    <PreviewImage src={sticker.src} alt={sticker.alt} />
+                    <div className={styles.stickerInner}>
+                        <PreviewImage src={item.src} alt={item.alt} />
+                    </div>
                 </div>
             ))}
         </div>
@@ -318,7 +377,7 @@ function StickerPile({ images }: { images: Sticker[] }) {
 /**
  * Kinetic typography: the letters rise in, glitch once (same as the hero
  * wordmark), then the accent line waves. Hover and the letters dodge the
- * cursor. Click, tap or press Enter to replay.
+ * cursor from a good distance away. Click, tap or press Enter to replay.
  */
 function TypeMotion({
     lines,
@@ -412,14 +471,16 @@ function TypeMotion({
         { scope: stageRef, dependencies: [lines.join("|"), accentLine] }
     );
 
-    // Letters dodge the cursor
+    // Letters dodge the cursor. The reach scales with the size of the piece,
+    // so you do not have to hover right on a letter to make them move.
     const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-        if (event.pointerType !== "mouse" || prefersReducedMotion()) return;
+        if (prefersReducedMotion()) return;
 
         const stage = stageRef.current;
         if (!stage) return;
 
-        const radius = 90;
+        const radius = Math.max(160, stage.clientWidth * 0.4);
+        const maxPush = 70;
 
         stage
             .querySelectorAll<HTMLElement>(`.${styles.tmLetter}`)
@@ -430,19 +491,24 @@ function TypeMotion({
                 const dist = Math.hypot(dx, dy);
 
                 if (dist < radius) {
-                    const push = (1 - dist / radius) * 40;
+                    const push = (1 - dist / radius) * maxPush;
 
                     gsap.to(el, {
                         x: (dx / (dist || 1)) * push,
                         y: (dy / (dist || 1)) * push,
-                        duration: 0.3,
+                        rotation: (dx / (dist || 1)) * push * 0.3,
+                        duration: 0.35,
                         ease: "power3.out",
                         overwrite: "auto",
                     });
-                } else if (gsap.getProperty(el, "x") !== 0) {
+                } else if (
+                    gsap.getProperty(el, "x") !== 0 ||
+                    gsap.getProperty(el, "y") !== 0
+                ) {
                     gsap.to(el, {
                         x: 0,
                         y: 0,
+                        rotation: 0,
                         duration: 0.7,
                         ease: "elastic.out(1, 0.5)",
                         overwrite: "auto",
@@ -458,6 +524,7 @@ function TypeMotion({
         gsap.to(stage.querySelectorAll(`.${styles.tmLetter}`), {
             x: 0,
             y: 0,
+            rotation: 0,
             duration: 0.7,
             ease: "elastic.out(1, 0.5)",
             overwrite: "auto",
@@ -518,8 +585,11 @@ function PreviewMedia({ media }: { media: Media }) {
         case "video":
             return <PreviewVideo src={media.src} poster={media.poster} />;
 
+        case "cards":
+            return <Pile images={media.images} variant="cards" />;
+
         case "stickers":
-            return <StickerPile images={media.images} />;
+            return <Pile images={media.images} variant="stickers" />;
 
         case "type-motion":
             return <TypeMotion lines={media.lines} accent={media.accent} />;
@@ -1042,13 +1112,22 @@ function About({ reverse = false }: AboutProps) {
     // Keeps the last opened work on screen while it fades out
     const current = shown === null ? null : likes[shown];
 
+    const mediaType = current?.media.type;
+
     const frameClass = [
         styles.frame,
-        current?.media.type === "stickers" ? styles.frameLoose : "",
-        current?.media.type === "type-motion" ? styles.frameStage : "",
+        // piles sit loose, with a glow behind them and room to pop past the edge
+        mediaType === "stickers" || mediaType === "cards"
+            ? styles.frameLoose
+            : "",
+        // screenshots keep their own shape instead of being cropped
+        mediaType === "image" ? styles.frameImage : "",
+        mediaType === "type-motion" ? styles.frameStage : "",
     ]
         .filter(Boolean)
         .join(" ");
+
+    const isExternal = (href: string) => /^https?:\/\//.test(href);
 
     return (
         <section
@@ -1120,7 +1199,13 @@ function About({ reverse = false }: AboutProps) {
                             <p className={styles.showcaseText}>{current.caption}</p>
 
                             {current.link && (
-                                <a className={styles.showcaseLink} href={current.link.href}>
+                                <a
+                                    className={styles.showcaseLink}
+                                    href={current.link.href}
+                                    {...(isExternal(current.link.href)
+                                        ? { target: "_blank", rel: "noopener noreferrer" }
+                                        : {})}
+                                >
                                     {current.link.label} →
                                 </a>
                             )}
