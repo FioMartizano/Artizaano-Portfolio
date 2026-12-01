@@ -1,44 +1,13 @@
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
 import { useGSAP, gsap } from "../../animations/gsap";
+import OrbitVisual from "../../components/OrbitVisual/OrbitVisual";
+import { projects } from "../../data/projects";
 import styles from "./SelectedWorks.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const projects = [
-  {
-    number: "01",
-    name: "SUBDIVERSE",
-    description: "Community-based web portal and real-time booking platform.",
-    role: "FULL STACK DEVELOPER",
-    stack: "REACT · FIREBASE · VITE",
-    type: "CAPSTONE PROJECT",
-    visual: "subdiverse",
-    symbol: "SD",
-  },
-  {
-    number: "02",
-    name: "COMPUTER AID (E-COMMERCE)",
-    description:
-      "An e-commerce platform developed collaboratively for browsing and purchasing computer items and gadgets.",
-    role: "FULL STACK DEVELOPER",
-    stack: "TO BE ADDED",
-    type: "WEB APP PROJECT",
-    visual: "computerAid",
-    symbol: "CA",
-  },
-  {
-    number: "03",
-    name: "GEAREDUP!",
-    description:
-      "An organization merchandise project translating the club's identity into wearable and physical materials.",
-    role: "CO-PROJECT HEAD · GRAPHIC DESIGNER",
-    stack: "DESIGN · MERCHANDISE",
-    type: "ORGANIZATION PROJECT",
-    visual: "gearedUp",
-    symbol: "GD",
-  },
-];
 
 function SelectedWorks() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -71,8 +40,6 @@ function SelectedWorks() {
         },
       });
 
-      // Phase 1: hold on a clean, black title screen, then move the title
-      // into its final upper-left position.
       timeline.fromTo(
         heading,
         {
@@ -95,19 +62,13 @@ function SelectedWorks() {
         0
       );
 
-      // Phase 2: reveal the project content only after the title has moved.
       timeline
         .to(
           labelRef.current,
           { autoAlpha: 1, y: 0, duration: 0.1, ease: "none" },
           0.3
         )
-        .to(
-          track,
-          { autoAlpha: 1, duration: 0.1, ease: "none" },
-          0.3
-        )
-        // Phase 3: continue scrolling horizontally through the projects.
+        .to(track, { autoAlpha: 1, duration: 0.1, ease: "none" }, 0.3)
         .to(
           track,
           {
@@ -129,6 +90,8 @@ function SelectedWorks() {
   return (
     <section className={styles.works} id="works" ref={sectionRef}>
       <div className={styles.horizontalStage}>
+        <div className={styles.glowTint} aria-hidden="true" />
+
         <p className={styles.sectionLabel} ref={labelRef}>
           01 SELECTED WORKS
         </p>
@@ -140,10 +103,14 @@ function SelectedWorks() {
         <div className={styles.horizontalViewport} ref={viewportRef}>
           <div className={styles.projectTrack} ref={trackRef}>
             {projects.map((project) => (
-              <article className={styles.projectPanel} key={project.number}>
+              <article
+                className={styles.projectPanel}
+                key={project.slug}
+                style={{ "--target-glow": project.tint } as React.CSSProperties}
+              >
                 <div className={styles.projectInfo}>
                   <span className={styles.projectNumber}>
-                    {project.number} / 03
+                    {project.number} / {String(projects.length).padStart(2, "0")}
                   </span>
 
                   <h3>{project.name}</h3>
@@ -167,28 +134,28 @@ function SelectedWorks() {
                     <p>{project.type}</p>
                   </div>
 
-                  <a className={styles.projectLink} href="#contact">
+                  <Link
+                    className={styles.projectLink}
+                    to={`/projects/${project.slug}`}
+                  >
                     VIEW PROJECT <span aria-hidden="true">↗</span>
-                  </a>
+                  </Link>
                 </div>
 
-                <div
-                  className={`${styles.orbitVisual} ${styles[project.visual]}`}
-                  role="img"
-                  aria-label={`${project.name} visual placeholder`}
+                <Link
+                  className={styles.orbitLink}
+                  to={`/projects/${project.slug}`}
+                  aria-label={`View ${project.name} project`}
                 >
-                  <span className={styles.orbitRing} />
-                  <span className={styles.orbitRing} />
-                  <span className={styles.orbitRing} />
-                  <span className={styles.orbitCore}>{project.symbol}</span>
-                  <span className={styles.orbitDot} />
-                  <span className={styles.placeholderNote}>
-                    VISUAL PLACEHOLDER
-                  </span>
-                </div>
+                  <OrbitVisual
+                    symbol={project.symbol}
+                    glow={project.glow}
+                    dot={project.dot}
+                  />
+                </Link>
 
                 <span className={styles.panelIndex}>
-                  {project.number} — 03
+                  {project.number} — {String(projects.length).padStart(2, "0")}
                 </span>
               </article>
             ))}
@@ -200,7 +167,7 @@ function SelectedWorks() {
           <span className={styles.progressTrack}>
             <span className={styles.progressLine} />
           </span>
-          <span>01 — 03</span>
+          <span>01 — {String(projects.length).padStart(2, "0")}</span>
         </div>
       </div>
     </section>

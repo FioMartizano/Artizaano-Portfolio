@@ -1,0 +1,648 @@
+/* ================================
+   ABOUT SECTION
+================================ */
+
+.about {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    overflow-x: clip;
+    padding: clamp(72px, 12vw, 160px) 4.2vw;
+
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: clamp(32px, 6vw, 96px);
+
+    background:
+        radial-gradient(ellipse at 75% 50%,
+            rgba(109, 53, 242, 0.12),
+            transparent 45%),
+        radial-gradient(ellipse at 20% 40%,
+            rgba(200, 255, 50, 0.035),
+            transparent 40%),
+        var(--color-void);
+
+    color: var(--color-paper);
+}
+
+/* card on the left, text on the right */
+.reverse .text {
+    order: 2;
+}
+
+.reverse .cardSide {
+    order: 1;
+}
+
+
+/* ================================
+   TEXT
+================================ */
+
+.eyebrow {
+    margin: 0 0 20px;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--color-acid);
+}
+
+.title {
+    margin: 0 0 28px;
+
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5.4vw, 5.2rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    font-weight: 400;
+}
+
+.hl {
+    color: var(--color-acid);
+}
+
+.body {
+    max-width: 480px;
+    margin: 0 0 32px;
+
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--color-paper);
+}
+
+
+/* ================================
+   WHAT I LIKE DOING
+================================ */
+
+.likes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 520px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.like {
+    /* it is a button, so reset the browser defaults */
+    appearance: none;
+    width: 100%;
+    height: 100%;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+
+    transition:
+        transform 250ms ease,
+        border-color 250ms ease,
+        background 250ms ease;
+}
+
+.like:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-acid);
+    background: rgba(200, 255, 50, 0.05);
+}
+
+.likeIndex {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    color: var(--color-acid);
+}
+
+.likeTitle {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+}
+
+.likeNote {
+    font-size: 0.7rem;
+    color: var(--color-muted);
+}
+
+.like:focus-visible {
+    outline: 2px solid var(--color-acid);
+    outline-offset: 3px;
+}
+
+/* the card that is currently open */
+.like[aria-pressed="true"] {
+    border-color: var(--color-acid);
+    background: rgba(200, 255, 50, 0.08);
+}
+
+.like[aria-pressed="true"] .likeIndex::after {
+    content: "  /  OPEN";
+}
+
+.chipHint {
+    margin: 14px 0 0;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--color-muted);
+}
+
+
+/* ================================
+   RIGHT SIDE
+   The business card and the work preview share one spot. Opening a
+   "what I do" card fades the business card out and the work in.
+================================ */
+
+.cardSide {
+    display: grid;
+    place-items: center;
+}
+
+.cardWrap,
+.showcase {
+    grid-area: 1 / 1;
+    width: min(480px, 100%);
+}
+
+/* GSAP fades the card in and out through this wrapper */
+.swap {
+    width: 100%;
+}
+
+
+/* ================================
+   WORK PREVIEW (no window, just the work)
+================================ */
+
+/* GSAP fades this in when a card is opened */
+.showcase {
+    visibility: hidden;
+    opacity: 0;
+}
+
+.showcaseBody {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    text-align: center;
+}
+
+/* the picture / stickers / type piece area */
+.frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    container-type: inline-size; /* lets the type piece size itself in cqw */
+}
+
+.frame img,
+.frame video,
+.frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.showcaseText {
+    margin: 0;
+    max-width: 44ch;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.showcaseLink {
+    padding-bottom: 2px;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--color-acid);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+}
+
+.showcaseLink:focus-visible,
+.backBtn:focus-visible {
+    outline: 2px solid var(--color-acid);
+    outline-offset: 4px;
+}
+
+.backBtn {
+    appearance: none;
+    padding: 0;
+    font: inherit;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--color-muted);
+    cursor: pointer;
+    border: 0;
+    background: none;
+    transition: color 200ms ease;
+}
+
+.backBtn:hover {
+    color: var(--color-paper);
+}
+
+/* ---- Stickers: a loose pile, nothing around it ---- */
+
+/* soft purple glow behind the pile, like the glow under the business card */
+.frameLoose::before {
+    content: "";
+    position: absolute;
+    inset: -10%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 50%,
+            rgba(109, 53, 242, 0.22),
+            transparent 65%);
+}
+
+.pile {
+    position: absolute;
+    inset: 0;
+}
+
+/* x, y, w, rotation and stacking come from the data in About.tsx */
+.sticker {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    z-index: var(--z, 1);
+
+    rotate: var(--r);
+    scale: 1;
+    cursor: pointer;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+
+    transition:
+        rotate 350ms cubic-bezier(0.3, 1.5, 0.5, 1),
+        scale 350ms cubic-bezier(0.3, 1.5, 0.5, 1);
+
+    /* slaps on one after another when it opens.
+       "backwards" (not "both") so hover can still change scale afterwards */
+    animation: stickerIn 650ms cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+    animation-delay: calc(300ms + var(--i, 0) * 90ms);
+}
+
+.sticker:hover {
+    z-index: 20;
+    rotate: 0deg;
+    scale: 1.12;
+}
+
+@keyframes stickerIn {
+    from {
+        opacity: 0;
+        scale: 0.2;
+        translate: 0 30px;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+        translate: 0 0;
+    }
+}
+
+/* stickers are PNG cut-outs: no rounded corners or box shadow */
+.frame .sticker img {
+    height: auto;
+    object-fit: contain;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.sticker .missing {
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 20px;
+    background: rgba(14, 14, 18, 0.85);
+}
+
+
+/* ---- Motion: typography piece ---- */
+
+
+.tmStage {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.tmStage:focus-visible {
+    outline: 2px solid var(--color-acid);
+    outline-offset: 4px;
+}
+
+.tmText {
+    perspective: 800px;
+    text-align: center;
+
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 14cqw, 5.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    color: var(--color-paper);
+}
+
+.tmLine {
+    display: block;
+    white-space: nowrap;
+}
+
+/* the line that waves */
+.tmAccent {
+    color: var(--color-acid);
+}
+
+/* outer span: the letters dodging the cursor. inner span: the intro and wave.
+   They are separate so GSAP never fights itself. */
+.tmLetter {
+    display: inline-block;
+    will-change: transform;
+}
+
+.tmInner {
+    display: inline-block;
+    transform-origin: center bottom;
+    will-change: transform, opacity, filter;
+}
+
+.tmSpace {
+    display: inline-block;
+    width: 0.28em;
+}
+
+.tmHint {
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+
+    text-align: center;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    color: var(--color-muted);
+    pointer-events: none;
+}
+
+/* shown when a file has not been added yet */
+.missing {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+
+    text-align: center;
+    font-size: 0.65rem;
+    line-height: 1.6;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+    word-break: break-all;
+
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+
+/* ================================
+   BUSINESS CARD
+================================ */
+
+/* Holds the foil variables that GSAP updates:
+   --hx / --hy (light position) and --shine (strength). */
+.holo {
+    --hx: 50%;
+    --hy: 50%;
+    --shine: 0.55;
+
+    perspective: 1200px;
+}
+
+.cardBtn {
+    display: block;
+    width: 100%;
+    /* Width / height of your exported SVG artboards. Your .ai pages are
+       723.422 x 416.614. This is only a fallback: once the page loads,
+       About.tsx measures the real card and sets the exact ratio. */
+    aspect-ratio: 723.422 / 416.614;
+    cursor: grab;
+    border-radius: 16px;
+    -webkit-tap-highlight-color: transparent;
+
+    /* drags in any direction rotate the card, so the browser must not
+       scroll the page while a finger is on it */
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.cardBtn[data-dragging="true"] {
+    cursor: grabbing;
+}
+
+.cardBtn:focus-visible {
+    outline: 2px solid var(--color-acid);
+    outline-offset: 6px;
+}
+
+/* Tilts toward the cursor (GSAP: rotationX / rotationY) */
+.tilt {
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    will-change: transform;
+
+    filter: drop-shadow(0 14px calc(18px + 26px * var(--shine)) rgba(150, 120, 255, calc(0.14 + 0.3 * var(--shine))));
+}
+
+/* Flips front / back (rotation is written by About.tsx) */
+.flip {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden; /* clips the artboard's empty margin */
+    isolation: isolate;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.back {
+    transform: rotateY(180deg);
+}
+
+/* The whole SVG artboard. About.tsx sizes and offsets it (inline) so that
+   only the visible card fills the face. */
+.faceInner {
+    position: absolute;
+}
+
+.faceImg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* ---- Holo foil (same recipe as the hero sticker) ---- */
+
+.foil,
+.pearl,
+.glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    /* mask image is set inline from About.tsx; it covers the same artboard
+       box as the card image, so both line up exactly */
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+.pearl {
+    background:
+        radial-gradient(ellipse 65% 55% at calc(var(--hx) * 0.9 + 5%) calc(var(--hy) * 0.7 + 10%),
+            rgba(255, 110, 215, 0.95), transparent 70%),
+        radial-gradient(ellipse 60% 60% at calc(105% - var(--hx) * 0.9) calc(var(--hy) * 0.6 + 25%),
+            rgba(60, 225, 255, 0.95), transparent 70%),
+        radial-gradient(ellipse 55% 50% at calc(var(--hy) * 0.8 + 10%) calc(100% - var(--hx) * 0.7),
+            rgba(140, 120, 255, 0.95), transparent 70%),
+        radial-gradient(ellipse 50% 45% at calc(100% - var(--hy) * 0.7) calc(100% - var(--hy) * 0.5),
+            rgba(120, 255, 205, 0.9), transparent 70%);
+    mix-blend-mode: soft-light;
+    opacity: calc(var(--shine) * 0.55);
+}
+
+.foil {
+    background: linear-gradient(115deg,
+            #ff4fd8 0%,
+            #7a5cff 18%,
+            #2fd4ff 36%,
+            #3dffb5 54%,
+            #c8ff32 70%,
+            #ffe45c 84%,
+            #ff4fd8 100%);
+    background-size: 300% 300%;
+    background-position: var(--hx) var(--hy);
+    mix-blend-mode: overlay;
+    opacity: calc(var(--shine) * 0.5);
+}
+
+.glare {
+    background:
+        radial-gradient(circle at var(--hx) var(--hy),
+            rgba(255, 255, 255, 0.9) 0%,
+            rgba(255, 255, 255, 0.3) 20%,
+            rgba(255, 255, 255, 0) 48%),
+        linear-gradient(105deg,
+            rgba(255, 255, 255, 0) 38%,
+            rgba(255, 255, 255, 0.7) 48%,
+            rgba(255, 255, 255, 0.15) 54%,
+            rgba(255, 255, 255, 0) 62%);
+    background-size: 100% 100%, 280% 100%;
+    background-position: 0 0, var(--hx) 0;
+    mix-blend-mode: overlay;
+    opacity: var(--shine);
+}
+
+.hint {
+    margin: 20px 0 0;
+    text-align: center;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--color-muted);
+}
+
+
+/* ================================
+   TABLET + MOBILE
+================================ */
+
+@media (max-width: 860px) {
+    .about {
+        grid-template-columns: 1fr;
+        padding: 72px 6vw;
+    }
+
+    /* card first, text below, whichever side you picked */
+    .cardSide,
+    .reverse .cardSide {
+        order: -1;
+    }
+
+    .text,
+    .reverse .text {
+        order: 0;
+    }
+
+    .cardWrap,
+    .showcase {
+        width: min(420px, 100%);
+    }
+}
+
+@media (max-width: 480px) {
+    .likes {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ================================
+   REDUCED MOTION
+   No scroll-in, tilt or idle shine; the card still flips instantly.
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tilt,
+    .flip {
+        will-change: auto;
+    }
+
+    .like,
+    .backBtn {
+        transition: none;
+    }
+
+    .sticker {
+        animation: none;
+        transition: none;
+    }
+}

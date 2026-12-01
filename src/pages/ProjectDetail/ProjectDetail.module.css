@@ -1,0 +1,263 @@
+/* =====================================
+   PROJECT DETAIL PAGE
+   (background: styles/lightField.module.css)
+===================================== */
+
+@property --active-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(0, 0, 0, 0);
+}
+
+.page {
+  --active-glow: var(--target-glow, transparent);
+
+  min-height: 100svh;
+  overflow-x: clip;
+  padding: 28px 4.2vw 80px;
+  color: var(--color-paper);
+}
+
+.glowTint {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 55% 55% at 74% 24%,
+    var(--active-glow),
+    transparent 70%
+  );
+}
+
+/* ---------- top bar ---------- */
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--color-muted);
+  font-size: clamp(0.75rem, 0.85vw, 0.9rem);
+  letter-spacing: 0.08em;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  color: var(--color-paper);
+  text-decoration: none;
+  transition: color 220ms ease, gap 220ms ease;
+}
+
+.back:hover,
+.back:focus-visible {
+  gap: 16px;
+  color: var(--color-acid);
+  outline: none;
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: 4vw;
+  padding: clamp(40px, 9vh, 100px) 0 clamp(36px, 7vh, 80px);
+}
+
+.heroText {
+  min-width: 0;
+}
+
+.kicker {
+  margin: 0 0 1.2rem;
+  color: var(--color-muted);
+  font-size: clamp(0.75rem, 0.85vw, 0.9rem);
+  letter-spacing: 0.08em;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 8vw, 8.5rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  max-width: 520px;
+  margin: 1.8rem 0 0;
+  font-size: clamp(0.95rem, 1.1vw, 1.2rem);
+  line-height: 1.7;
+}
+
+.orbit {
+  justify-self: center;
+  width: min(100%, 420px);
+}
+
+/* ---------- facts ---------- */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 28px 0;
+  border-block: 1px solid rgba(241, 238, 231, 0.12);
+}
+
+.facts dt {
+  margin-bottom: 0.45rem;
+  color: var(--color-muted);
+  font-size: clamp(0.72rem, 0.8vw, 0.85rem);
+  letter-spacing: 0.08em;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: clamp(0.88rem, 0.95vw, 1rem);
+  line-height: 1.5;
+}
+
+/* ---------- content blocks ---------- */
+
+.block {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.3fr) minmax(0, 1fr);
+  gap: 4vw;
+  padding: 40px 0;
+  border-bottom: 1px solid rgba(241, 238, 231, 0.08);
+}
+
+.block h2 {
+  margin: 0;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: clamp(0.75rem, 0.85vw, 0.9rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.copy {
+  max-width: 62ch;
+  margin: 0;
+  font-size: clamp(0.95rem, 1.05vw, 1.1rem);
+  line-height: 1.75;
+}
+
+.list,
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(241, 238, 231, 0.08);
+  line-height: 1.6;
+}
+
+.links a {
+  display: inline-flex;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(241, 238, 231, 0.45);
+  color: var(--color-paper);
+  text-decoration: none;
+  transition: color 220ms ease, border-color 220ms ease;
+}
+
+.links li + li {
+  margin-top: 14px;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  color: var(--color-acid);
+  border-color: var(--color-acid);
+  outline: none;
+}
+
+/* empty states, ready to be replaced */
+.placeholder {
+  margin: 0;
+  padding: 22px 24px;
+  border: 1px dashed rgba(241, 238, 231, 0.22);
+  border-radius: 14px;
+  color: var(--color-muted);
+  font-size: clamp(0.7rem, 0.75vw, 0.8rem);
+  letter-spacing: 0.12em;
+}
+
+/* ---------- next project ---------- */
+
+.next {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 56px;
+  color: var(--color-muted);
+  font-size: clamp(0.75rem, 0.85vw, 0.9rem);
+  letter-spacing: 0.08em;
+}
+
+.next a {
+  color: var(--color-paper);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 220ms ease;
+}
+
+.next a:hover,
+.next a:focus-visible {
+  color: var(--color-acid);
+  outline: none;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 900px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .block {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 650px) {
+  .page {
+    padding: 24px 6vw 60px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .orbit {
+    width: min(70vw, 300px);
+    grid-row: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back,
+  .links a,
+  .next a {
+    transition: none;
+  }
+}
