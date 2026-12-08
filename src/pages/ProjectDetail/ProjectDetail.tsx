@@ -12,6 +12,10 @@ import styles from "./ProjectDetail.module.css";
 
 const total = String(projects.length).padStart(2, "0");
 
+/* The page transition cover starts opening at 0.65s, so the page holds its
+   own reveal until then. Keep in sync with PageTransition.tsx. */
+const TRANSITION_REVEAL_DELAY = 0.7;
+
 const rememberSpot = (index: number) => {
   try {
     sessionStorage.setItem(RESTORE_KEY, String(index));
@@ -40,11 +44,19 @@ function ProjectPage({ project }: { project: (typeof projects)[number] }) {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // If the page transition cover is playing, wait for it to open.
+        // On a direct visit (no cover) the page reveals straight away.
+        const delay =
+          document.documentElement.dataset.transition === "running"
+            ? TRANSITION_REVEAL_DELAY
+            : 0;
+
         gsap.from("[data-reveal]", {
           autoAlpha: 0,
           y: 28,
           duration: 0.9,
           stagger: 0.08,
+          delay,
           ease: "power3.out",
           clearProps: "transform,opacity,visibility",
         });
@@ -54,7 +66,7 @@ function ProjectPage({ project }: { project: (typeof projects)[number] }) {
           scale: 0.85,
           duration: 1.2,
           ease: "power3.out",
-          delay: 0.15,
+          delay: delay + 0.15,
           clearProps: "transform,opacity,visibility",
         });
       });

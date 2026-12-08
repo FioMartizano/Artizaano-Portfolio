@@ -1,0 +1,126 @@
+/* ================================
+   WORKS BRIDGE
+   Transition between About and Selected Works.
+
+   The section is tall (140svh) and the stage inside it is sticky, so the
+   picture stays on screen while you scroll through the extra height.
+   Keep it as short as the effect allows: every extra bit of height is
+   scrolling through a mostly empty screen.
+   No pin: SelectedWorks keeps the only ScrollTrigger pin.
+
+   Note: sticky stops working if a parent element has overflow: hidden,
+   auto or scroll. (overflow: clip, which About uses, is fine.)
+================================ */
+
+.bridge {
+    position: relative;
+    height: 140svh;
+    background: var(--color-void);
+    color: var(--color-paper);
+
+    /* purely decorative: never block clicks on the sections around it */
+    pointer-events: none;
+}
+
+.stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 560px;
+
+    /* The giant words bleed off the left and right edges on purpose, so the
+       sides are clipped. The top and bottom stay open: the blob rises up
+       over the end of About instead of being sliced by a straight edge. */
+    overflow-x: clip;
+    overflow-y: visible;
+}
+
+/* Big violet haze behind the blob. It is scaled up by scroll (see the
+   timeline), so the gradient is stronger than before to stay visible. */
+.glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+    background:
+        radial-gradient(ellipse 60% 65% at 50% 50%,
+            rgba(109, 53, 242, 0.42) 0%,
+            rgba(109, 53, 242, 0.26) 28%,
+            rgba(109, 53, 242, 0.1) 52%,
+            rgba(109, 53, 242, 0.03) 70%,
+            transparent 85%),
+        radial-gradient(ellipse 35% 40% at 50% 50%,
+            rgba(160, 120, 255, 0.28) 0%,
+            transparent 80%);
+}
+
+.svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible; /* an <svg> clips to its box by default */
+}
+
+
+/* ---- the blob ---- */
+
+.blob {
+    fill: var(--color-violet, #6d35f2);
+}
+
+
+/* ---- the giant words ---- */
+
+.word {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    text-anchor: middle;
+    text-rendering: geometricPrecision;
+}
+
+/* seen everywhere: a thin outline */
+.outline .word {
+    fill: none;
+    stroke: var(--color-paper);
+    stroke-opacity: 0.35;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+/* seen only inside the blob (the parent <g> is clipped to the blob) */
+.fill .word {
+    fill: var(--color-paper);
+    stroke: none;
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 650px) {
+    .bridge {
+        height: 130svh;
+    }
+}
+
+
+/* ================================
+   REDUCED MOTION
+   No scroll animation: the finished picture sits in a normal block.
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .bridge {
+        height: auto;
+    }
+
+    .stage {
+        position: relative;
+        height: 80svh;
+    }
+}

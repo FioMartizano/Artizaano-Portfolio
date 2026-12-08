@@ -1,0 +1,169 @@
+/* =====================================
+   SCHOOL LAB
+===================================== */
+
+/* Dark backing so the rounded corners of the sheet show */
+.lab {
+  position: relative;
+  width: 100%;
+  background: var(--color-void);
+}
+
+.sheet {
+  box-sizing: border-box;
+  padding: 18vh 8vw 8vh;
+  border-radius: clamp(20px, 3vw, 44px);
+  background: var(--color-paper);
+  color: var(--color-void);
+}
+
+.intro {
+  margin-bottom: 18vh;
+  text-align: center;
+}
+
+.intro h2 {
+  margin: 0;
+  color: var(--color-void);
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 11vw, 10rem);
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.intro p {
+  margin: 1rem 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.8rem, 1.3vw, 1.2rem);
+  letter-spacing: 0.015em;
+}
+
+.body {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.sectionLabel {
+  margin: 0 0 1rem;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: clamp(0.75rem, 0.85vw, 0.9rem);
+  letter-spacing: 0.08em;
+}
+
+.heading {
+  margin: 0 0 clamp(1.5rem, 4vw, 3rem);
+  color: var(--color-void);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5.5vw, 5rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* =====================================
+   GRID
+===================================== */
+
+.grid {
+  display: grid;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border: 1px solid var(--color-muted);
+  border-radius: 14px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(0.9rem, 1.6vw, 1.5rem);
+  color: inherit;
+  font-family: var(--font-body);
+  text-align: left;
+  text-decoration: none;
+}
+
+.card + .card {
+  border-left: 1px solid var(--color-muted);
+}
+
+.media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba(11, 11, 13, 0.07);
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card:hover .media img {
+  transform: scale(1.05);
+}
+
+.cardText h4 {
+  margin: 0;
+  color: var(--color-void);
+  font-size: clamp(1rem, 1.35vw, 1.35rem);
+  font-weight: 600;
+}
+
+.cardText p {
+  margin: 0.35rem 0 0;
+  font-size: clamp(0.85rem, 0.95vw, 1rem);
+  line-height: 1.5;
+  opacity: 0.7;
+}
+
+a.card:hover h4 {
+  text-decoration: underline;
+}
+
+a.card:focus-visible {
+  outline: 2px solid var(--color-void);
+  outline-offset: -6px;
+}
+
+/* =====================================
+   PIXEL PENCIL CURSOR
+===================================== */
+
+.lab {
+  cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2016%2016%27%20shape-rendering%3D%27crispEdges%27%3E%3Cpath%20fill%3D%27%230b0b0d%27%20d%3D%27M0%200h1v1h-1zM1%201h1v1h-1zM2%201h1v1h-1zM3%201h1v1h-1zM1%202h1v1h-1zM4%202h1v1h-1zM5%202h1v1h-1zM1%203h1v1h-1zM6%203h1v1h-1zM2%204h1v1h-1zM7%204h1v1h-1zM2%205h1v1h-1zM8%205h1v1h-1zM3%206h1v1h-1zM9%206h1v1h-1zM4%207h1v1h-1zM10%207h1v1h-1zM5%208h1v1h-1zM11%208h1v1h-1zM6%209h1v1h-1zM12%209h1v1h-1zM7%2010h1v1h-1zM13%2010h1v1h-1zM8%2011h1v1h-1zM14%2011h1v1h-1zM9%2012h1v1h-1zM15%2012h1v1h-1zM10%2013h1v1h-1zM15%2013h1v1h-1zM11%2014h1v1h-1zM14%2014h1v1h-1zM12%2015h1v1h-1zM13%2015h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23e8b880%27%20d%3D%27M2%202h1v1h-1zM3%202h1v1h-1zM2%203h1v1h-1zM3%203h1v1h-1zM4%203h1v1h-1zM5%203h1v1h-1zM3%204h1v1h-1zM4%204h1v1h-1zM3%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffd23f%27%20d%3D%27M5%204h1v1h-1zM6%204h1v1h-1zM4%205h1v1h-1zM5%205h1v1h-1zM6%205h1v1h-1zM7%205h1v1h-1zM4%206h1v1h-1zM5%206h1v1h-1zM6%206h1v1h-1zM7%206h1v1h-1zM8%206h1v1h-1zM5%207h1v1h-1zM6%207h1v1h-1zM7%207h1v1h-1zM8%207h1v1h-1zM9%207h1v1h-1zM6%208h1v1h-1zM7%208h1v1h-1zM8%208h1v1h-1zM9%208h1v1h-1zM10%208h1v1h-1zM7%209h1v1h-1zM8%209h1v1h-1zM9%209h1v1h-1zM10%209h1v1h-1zM11%209h1v1h-1zM8%2010h1v1h-1zM9%2010h1v1h-1zM10%2010h1v1h-1zM11%2010h1v1h-1zM9%2011h1v1h-1zM10%2011h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23c9ccd1%27%20d%3D%27M12%2010h1v1h-1zM11%2011h1v1h-1zM12%2011h1v1h-1zM10%2012h1v1h-1zM11%2012h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ff8fab%27%20d%3D%27M13%2011h1v1h-1zM12%2012h1v1h-1zM13%2012h1v1h-1zM14%2012h1v1h-1zM11%2013h1v1h-1zM12%2013h1v1h-1zM13%2013h1v1h-1zM14%2013h1v1h-1zM12%2014h1v1h-1zM13%2014h1v1h-1z%27/%3E%3C/svg%3E") 1 1, auto;
+}
+
+/* Turns green over a project */
+.lab .card {
+  cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2016%2016%27%20shape-rendering%3D%27crispEdges%27%3E%3Cpath%20fill%3D%27%230b0b0d%27%20d%3D%27M0%200h1v1h-1zM1%201h1v1h-1zM2%201h1v1h-1zM3%201h1v1h-1zM1%202h1v1h-1zM4%202h1v1h-1zM5%202h1v1h-1zM1%203h1v1h-1zM6%203h1v1h-1zM2%204h1v1h-1zM7%204h1v1h-1zM2%205h1v1h-1zM8%205h1v1h-1zM3%206h1v1h-1zM9%206h1v1h-1zM4%207h1v1h-1zM10%207h1v1h-1zM5%208h1v1h-1zM11%208h1v1h-1zM6%209h1v1h-1zM12%209h1v1h-1zM7%2010h1v1h-1zM13%2010h1v1h-1zM8%2011h1v1h-1zM14%2011h1v1h-1zM9%2012h1v1h-1zM15%2012h1v1h-1zM10%2013h1v1h-1zM15%2013h1v1h-1zM11%2014h1v1h-1zM14%2014h1v1h-1zM12%2015h1v1h-1zM13%2015h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23e8b880%27%20d%3D%27M2%202h1v1h-1zM3%202h1v1h-1zM2%203h1v1h-1zM3%203h1v1h-1zM4%203h1v1h-1zM5%203h1v1h-1zM3%204h1v1h-1zM4%204h1v1h-1zM3%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%237cf25b%27%20d%3D%27M5%204h1v1h-1zM6%204h1v1h-1zM4%205h1v1h-1zM5%205h1v1h-1zM6%205h1v1h-1zM7%205h1v1h-1zM4%206h1v1h-1zM5%206h1v1h-1zM6%206h1v1h-1zM7%206h1v1h-1zM8%206h1v1h-1zM5%207h1v1h-1zM6%207h1v1h-1zM7%207h1v1h-1zM8%207h1v1h-1zM9%207h1v1h-1zM6%208h1v1h-1zM7%208h1v1h-1zM8%208h1v1h-1zM9%208h1v1h-1zM10%208h1v1h-1zM7%209h1v1h-1zM8%209h1v1h-1zM9%209h1v1h-1zM10%209h1v1h-1zM11%209h1v1h-1zM8%2010h1v1h-1zM9%2010h1v1h-1zM10%2010h1v1h-1zM11%2010h1v1h-1zM9%2011h1v1h-1zM10%2011h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23c9ccd1%27%20d%3D%27M12%2010h1v1h-1zM11%2011h1v1h-1zM12%2011h1v1h-1zM10%2012h1v1h-1zM11%2012h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ff8fab%27%20d%3D%27M13%2011h1v1h-1zM12%2012h1v1h-1zM13%2012h1v1h-1zM14%2012h1v1h-1zM11%2013h1v1h-1zM12%2013h1v1h-1zM13%2013h1v1h-1zM14%2013h1v1h-1zM12%2014h1v1h-1zM13%2014h1v1h-1z%27/%3E%3C/svg%3E") 1 1, pointer;
+}
+
+@media (max-width: 650px) {
+  .sheet {
+    padding: 14vh 7vw 7vh;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .card + .card {
+    border-top: 1px solid var(--color-muted);
+    border-left: 0;
+  }
+}
