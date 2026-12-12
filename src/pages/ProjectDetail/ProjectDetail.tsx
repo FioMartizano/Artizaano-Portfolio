@@ -4,6 +4,9 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { useGSAP, gsap } from "../../animations/gsap";
 import { useCursorLight } from "../../animations/useCursorLight";
 import OrbitVisual from "../../components/OrbitVisual/OrbitVisual";
+import computerAidLogo from "../../assets/images/projects/computer_aid.png";
+import gearedUpLogo from "../../assets/images/projects/geared_up.png";
+import sdLogo from "../../assets/images/projects/SD_GreenBg.svg";
 import { getProject, projects, RESTORE_KEY } from "../../data/projects";
 import type { CSSProperties } from "react";
 
@@ -120,6 +123,22 @@ function ProjectPage({ project }: { project: (typeof projects)[number] }) {
             symbol={project.symbol}
             glow={project.glow}
             dot={project.dot}
+            logo={
+              project.slug === "computer-aid"
+                ? computerAidLogo
+                : project.slug === "gearedup"
+                  ? gearedUpLogo
+                  : project.slug === "subdiverse"
+                    ? sdLogo
+                    : undefined
+            }
+            logoVariant={
+              project.slug === "computer-aid"
+                ? "computerAid"
+                : project.slug === "gearedup"
+                  ? "gearedup"
+                  : "default"
+            }
           />
         </div>
       </section>

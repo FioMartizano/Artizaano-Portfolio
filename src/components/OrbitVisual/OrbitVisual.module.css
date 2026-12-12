@@ -104,6 +104,29 @@
   will-change: transform;
 }
 
+.core {
+  overflow: visible;
+}
+
+.logo {
+  display: block;
+  width: 65%;
+  height: 65%;
+  object-fit: contain;
+  transform: rotate(8deg);
+  transform-origin: center;
+}
+
+/* Scale only the image pixels; the core square keeps its original dimensions. */
+.logoComputerAid {
+  transform: rotate(8deg) scale(2.23);
+}
+
+/* Same treatment for GeareDUP: enlarge the artwork, not the square. */
+.logoGearedup {
+  transform: rotate(8deg) scale(1.92);
+}
+
 .note {
   position: absolute;
   bottom: 5%;

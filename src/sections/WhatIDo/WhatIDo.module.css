@@ -1,0 +1,602 @@
+/* =====================================
+   WHAT I DO: a shelf of diary books
+===================================== */
+
+.section {
+  --font-hand: "Covered By Your Grace", "Segoe Script", "Bradley Hand", cursive;
+  --font-marker: "Permanent Marker", "Segoe Print", "Marker Felt", cursive;
+
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+  padding: clamp(5rem, 12vh, 9rem) 6vw clamp(5rem, 12vh, 8rem);
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 60%, rgba(109, 53, 242, 0.16), transparent 70%),
+    var(--color-void);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+}
+
+.header {
+  margin-bottom: clamp(3rem, 8vh, 5.5rem);
+  text-align: center;
+}
+
+.header p {
+  margin: 0 0 0.75rem;
+  color: var(--color-muted);
+  font-size: clamp(0.75rem, 0.85vw, 0.9rem);
+  letter-spacing: 0.08em;
+}
+
+.header h2 {
+  margin: 0;
+  color: var(--color-paper);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 6vw, 5.5rem);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1;
+}
+
+/* ---------- the shelf ---------- */
+
+.shelf {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3rem clamp(1rem, 3vw, 3.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot {
+  --w: clamp(130px, 14vw, 230px);
+  --h: calc(var(--w) * 1.42);
+  --d: calc(var(--w) * 0.17);
+}
+
+.hit {
+  position: relative;
+  display: block;
+  width: calc(var(--w) + var(--d));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  perspective: 1300px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hit:focus-visible {
+  outline: 2px dashed var(--color-acid);
+  outline-offset: 10px;
+}
+
+/* ---------- one book (real 3D: six faces) ---------- */
+
+.book {
+  position: relative;
+  display: block;
+  width: var(--w);
+  height: var(--h);
+  margin: 0 auto;
+  transform-style: preserve-3d;
+  transform: rotateX(3deg) rotateY(var(--ry, -26deg));
+  transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* hover or focus: the book turns to face you and lifts */
+.hit:hover .book,
+.hit:focus-visible .book {
+  transform: rotateX(0deg) rotateY(-4deg) translateY(-16px) scale(1.05);
+}
+
+.front,
+.back,
+.pagesEdge,
+.spine {
+  position: absolute;
+  display: block;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.front {
+  inset: 0;
+  overflow: hidden;
+  border-radius: 4px 10px 10px 4px;
+  background: #131315;
+  transform: translateZ(calc(var(--d) / 2));
+}
+
+/* the crease near the spine and a soft shine */
+.front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent 7%, transparent 93%, rgba(255, 255, 255, 0.1)),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.16), transparent 40%);
+}
+
+.back {
+  inset: 0;
+  border-radius: 10px 4px 4px 10px;
+  background: #0c0c0e;
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+}
+
+/* the stack of pages you see on the right */
+.pagesEdge {
+  top: 3px;
+  bottom: 3px;
+  left: calc(50% - var(--d) / 2);
+  width: var(--d);
+  background: repeating-linear-gradient(90deg, #f1eee7 0 2px, #cfc9b8 2px 3px);
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 2px));
+}
+
+.spine {
+  top: 0;
+  bottom: 0;
+  left: calc(50% - var(--d) / 2);
+  width: var(--d);
+  background: linear-gradient(90deg, #0a0a0b 0 70%, var(--bg) 70% 78%, #0a0a0b 78%);
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+}
+
+/* the shadow on the shelf */
+.floor {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -20px;
+  display: block;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.7), transparent 70%);
+  filter: blur(5px);
+  transition: transform 500ms ease, opacity 500ms ease;
+}
+
+.hit:hover .floor,
+.hit:focus-visible .floor {
+  opacity: 0.6;
+  transform: scale(0.9) translateY(8px);
+}
+
+/* ---------- the notebook cover (sized by its own width) ---------- */
+
+.cover {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  container-type: inline-size;
+  color: var(--ink);
+  text-align: left;
+  /* a faint leathery texture */
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.07), transparent 45%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+    #121214;
+}
+
+/* the "HELLO my diary is" name tag with the title written on it */
+.nameTag {
+  position: absolute;
+  top: 6%;
+  left: 7%;
+  width: 66%;
+  overflow: hidden;
+  border-radius: 1.6cqw;
+  background: #f4f1ea;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  transform: rotate(-2.5deg);
+}
+
+.nameHello {
+  display: block;
+  padding: 1.6cqw 3cqw 1.4cqw;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 7.5cqw;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-align: center;
+}
+
+.nameHello small {
+  display: block;
+  margin-top: 0.8cqw;
+  font-size: 2.8cqw;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.nameBody {
+  display: block;
+  padding: 2.5cqw 3cqw 3cqw;
+  color: #17151f;
+  font-family: var(--font-marker, "Permanent Marker", cursive);
+  font-size: 8.4cqw;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: none;
+}
+
+/* stickers */
+.sticker {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  transform: rotate(var(--r));
+}
+
+.tAccent {
+  --c: var(--bg);
+  --ct: var(--ink);
+}
+.tPaper {
+  --c: #f4f1ea;
+  --ct: #17151f;
+}
+.tYellow {
+  --c: #ffd23f;
+  --ct: #17151f;
+}
+.tPink {
+  --c: #ff7eb6;
+  --ct: #17151f;
+}
+.tGreen {
+  --c: #2fd27a;
+  --ct: #06210f;
+}
+
+.label {
+  padding: 1.5cqw 3cqw;
+  border-radius: 1cqw;
+  background: var(--c);
+  color: var(--ct);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 5.6cqw;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.round {
+  width: 18cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--ct);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 7cqw;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1.2cqw rgba(255, 255, 255, 0.35);
+}
+
+/* a yellow warning diamond */
+.diamond {
+  width: 23cqw;
+  aspect-ratio: 1;
+  background: #17151f;
+  box-shadow: none;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+
+.diamond::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  background: #ffd23f;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.diamond span {
+  position: relative;
+  color: #17151f;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9.5cqw;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.barcode {
+  width: 28cqw;
+  height: 10.5cqw;
+  border-radius: 0.8cqw;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #111 0 0.7cqw,
+      transparent 0.7cqw 1.4cqw,
+      #111 1.4cqw 2.6cqw,
+      transparent 2.6cqw 3.2cqw,
+      #111 3.2cqw 3.6cqw,
+      transparent 3.6cqw 4.6cqw
+    ),
+    #f4f1ea;
+  background-clip: content-box, padding-box;
+  padding: 1.2cqw 1.6cqw;
+}
+
+/* a real sticker (a PNG) with a white die-cut edge */
+.image {
+  width: calc(var(--sw) * 1cqw);
+  box-shadow: none;
+}
+
+.image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0.8cqw 0 0 #fff) drop-shadow(-0.8cqw 0 0 #fff)
+    drop-shadow(0 0.8cqw 0 #fff) drop-shadow(0 -0.8cqw 0 #fff)
+    drop-shadow(0 0.6cqw 1cqw rgba(0, 0, 0, 0.6));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* the elastic band */
+.band {
+  position: absolute;
+  top: -2%;
+  bottom: -2%;
+  right: 13%;
+  width: 5.5cqw;
+  background: linear-gradient(90deg, #0a0a0b, #232327 45%, #0a0a0b);
+  box-shadow:
+    -1px 0 2px rgba(0, 0, 0, 0.6),
+    1px 0 2px rgba(0, 0, 0, 0.6);
+}
+
+.coverNo {
+  position: absolute;
+  left: 7%;
+  bottom: 4.5%;
+  color: rgba(241, 238, 231, 0.55);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 4cqw;
+  letter-spacing: 0.08em;
+}
+
+.pageSparkle svg {
+  display: block;
+  width: 100%;
+  fill: currentColor;
+}
+
+/* =====================================
+   THE OPEN PAGE
+===================================== */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  padding: 3vh 4vw;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 7, 0.8);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+
+.sheetWrap {
+  --font-hand: "Covered By Your Grace", "Segoe Script", "Bradley Hand", cursive;
+  --font-marker: "Permanent Marker", "Segoe Print", "Marker Felt", cursive;
+
+  position: relative;
+  width: min(92vw, 600px);
+  perspective: 2600px;
+}
+
+.pageBox {
+  position: relative;
+  box-sizing: border-box;
+  height: min(86svh, 760px);
+  overflow: auto;
+  padding: 3.4rem 2rem 2.5rem 64px;
+  border-radius: 6px 16px 16px 6px;
+  /* graph paper: a 32px grid, so the handwriting sits on the lines */
+  background:
+    linear-gradient(rgba(109, 53, 242, 0.16) 1px, transparent 1px) 0 4px / 32px 32px,
+    linear-gradient(90deg, rgba(109, 53, 242, 0.16) 1px, transparent 1px) 0 0 / 32px 32px,
+    #f6f1e4;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  color: #2a2438;
+  font-family: var(--font-hand);
+}
+
+/* a strip of tape holding the page */
+.tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 120px;
+  height: 28px;
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1.5px solid #2a2438;
+  border-radius: 50%;
+  background: transparent;
+  color: #2a2438;
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.close:hover,
+.close:focus-visible {
+  background: #2a2438;
+  color: #f6f1e4;
+  outline: none;
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--bg);
+  outline-offset: 3px;
+}
+
+.entryNumber {
+  margin: 0;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  line-height: 32px;
+  opacity: 0.6;
+}
+
+.greeting {
+  margin: 0;
+  color: #2a2438;
+  font-family: var(--font-marker);
+  font-size: 2.1rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 64px;
+  text-transform: none;
+}
+
+.paragraph {
+  margin: 0 0 32px;
+  font-size: 1.6rem;
+  line-height: 32px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.1rem 0.8rem;
+  border: 1.5px solid #2a2438;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 35%, transparent);
+  font-size: 1.3rem;
+  line-height: 1.5;
+  transform: rotate(-1.5deg);
+}
+
+.tags li:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.pageLink {
+  display: inline-block;
+  margin-top: 32px;
+  color: #2a2438;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 32px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.pageLink:hover,
+.pageLink:focus-visible {
+  color: var(--bg);
+  outline: none;
+}
+
+.pageSparkle {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.2rem;
+  width: 4.5rem;
+  color: var(--bg);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* the cover that swings open: same size as the page, hinged on the left */
+.coverFlip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 6px 16px 16px 6px;
+  background: #121214;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: none;
+}
+
+/* =====================================
+   PHONES
+===================================== */
+
+@media (max-width: 800px) {
+  .slot {
+    --w: clamp(120px, 36vw, 190px);
+  }
+
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: center;
+    gap: 2.5rem 1.5rem;
+  }
+
+  .pageBox {
+    padding: 3.2rem 1.25rem 2rem 64px;
+  }
+
+  .greeting {
+    font-size: 1.8rem;
+  }
+
+  .paragraph {
+    font-size: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book,
+  .floor {
+    transition: none;
+  }
+}

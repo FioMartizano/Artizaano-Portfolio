@@ -20,18 +20,27 @@ gsap.registerPlugin(ScrollTrigger);
 
 type Group = "development" | "design";
 
-const tools: { name: string; icon: string; group: Group }[] = [
-  { name: "HTML", icon: html, group: "development" },
-  { name: "Figma", icon: figma, group: "design" },
-  { name: "JavaScript", icon: javascript, group: "development" },
-  { name: "Firebase", icon: firebase, group: "development" },
-  { name: "Canva", icon: canva, group: "design" },
-  { name: "React", icon: react, group: "development" },
-  { name: "Git", icon: git, group: "development" },
-  { name: "Adobe Illustrator", icon: adobe, group: "design" },
-  { name: "Tailwind CSS", icon: tailwind, group: "development" },
-  { name: "Framer", icon: framer, group: "design" },
+// Mixed order so both groups are spread around the globe.
+// "color" is what each logo glows in.
+const tools: { name: string; icon: string; group: Group; color: string }[] = [
+  { name: "HTML", icon: html, group: "development", color: "#ff7a45" },
+  { name: "Figma", icon: figma, group: "design", color: "#c084fc" },
+  { name: "JavaScript", icon: javascript, group: "development", color: "#ffd93d" },
+  { name: "Firebase", icon: firebase, group: "development", color: "#ffb020" },
+  { name: "Canva", icon: canva, group: "design", color: "#4fd8e8" },
+  { name: "React", icon: react, group: "development", color: "#5ee7ff" },
+  { name: "Git", icon: git, group: "development", color: "#ff5f4a" },
+  { name: "Framer", icon: framer, group: "design", color: "#ff7ac8" },
+  { name: "Tailwind CSS", icon: tailwind, group: "development", color: "#38e0d0" },
+  { name: "Adobe Illustrator", icon: adobe, group: "design", color: "#ff9a00" },
 ];
+
+const stars = Array.from({ length: 220 }, () => ({
+  x: Math.random(),
+  y: Math.random(),
+  size: Math.random() < 0.08 ? 1.8 : 0.4 + Math.random() * 0.8,
+  phase: Math.random() * Math.PI * 2,
+}));
 
 type Point = [number, number, number];
 
@@ -71,20 +80,29 @@ function Tools() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const skyRef = useRef<HTMLCanvasElement>(null);
   const nodeRefs = useRef<(HTMLLIElement | null)[]>([]);
 
   const spin = useRef({ x: -0.25, y: 0, vx: 0, vy: 0 });
   const drag = useRef<{ x: number; y: number } | null>(null);
-  const hovering = useRef(false);
+  // index of the tool under the mouse, if any
+  const hovered = useRef<number | null>(null);
 
   const [active, setActive] = useState<Group | null>(null);
+  // the tool shown in the callout on the right
+  const [focus, setFocus] = useState(0);
+  const activeRef = useRef<Group | null>(null);
+  activeRef.current = active;
 
   useGSAP(
     () => {
       const stage = stageRef.current;
       const canvas = canvasRef.current;
       const context = canvas?.getContext("2d");
-      if (!stage || !canvas || !context) return;
+      const sky = skyRef.current;
+      const skyContext = sky?.getContext("2d");
+      const section = sectionRef.current;
+      if (!stage || !canvas || !context || !sky || !skyContext || !section) return;
 
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let size = 0;
@@ -95,20 +113,38 @@ function Tools() {
         canvas.width = size * ratio;
         canvas.height = size * ratio;
         context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        sky.width = section.clientWidth * ratio;
+        sky.height = section.clientHeight * ratio;
+        skyContext.setTransform(ratio, 0, 0, ratio, 0, 0);
       };
       resize();
       const observer = new ResizeObserver(resize);
       observer.observe(stage);
+      observer.observe(section);
 
       const render = () => {
         const s = spin.current;
 
         if (!drag.current) {
           s.x += s.vx;
-          s.y += s.vy + (still || hovering.current ? 0 : 0.0028);
+          s.y += s.vy + (still || hovered.current !== null ? 0 : 0.0028);
           s.vx *= 0.94;
           s.vy *= 0.94;
         }
+
+        // Stars twinkle, and slide a little as the globe turns
+        const width = section.clientWidth;
+        const height = section.clientHeight;
+        const time = still ? 0 : gsap.ticker.time;
+        skyContext.clearRect(0, 0, width, height);
+        skyContext.fillStyle = "#f1eee7";
+        stars.forEach((star) => {
+          const x = (((star.x * width + s.y * star.size * 18) % width) + width) % width;
+          skyContext.globalAlpha = 0.35 + 0.35 * Math.sin(time * 1.6 + star.phase);
+          skyContext.beginPath();
+          skyContext.arc(x, star.y * height, star.size, 0, Math.PI * 2);
+          skyContext.fill();
+        });
 
         const cosX = Math.cos(s.x);
         const sinX = Math.sin(s.x);
@@ -122,7 +158,7 @@ function Tools() {
         };
 
         const center = size / 2;
-        const radius = size * 0.43;
+        const radius = size * 0.4;
 
         context.clearRect(0, 0, size, size);
         context.lineWidth = 1;
@@ -132,8 +168,8 @@ function Tools() {
           for (let i = 1; i < points.length; i++) {
             const front = points[i][2] > 0;
             context.strokeStyle = front
-              ? "rgba(205, 190, 255, 0.28)"
-              : "rgba(205, 190, 255, 0.09)";
+              ? "rgba(241, 238, 231, 0.2)"
+              : "rgba(241, 238, 231, 0.06)";
             context.beginPath();
             context.moveTo(
               center + points[i - 1][0] * radius,
@@ -147,6 +183,9 @@ function Tools() {
           }
         });
 
+        let front = -1;
+        let frontDepth = -1;
+
         positions.forEach((position, i) => {
           const node = nodeRefs.current[i];
           if (!node) return;
@@ -155,9 +194,17 @@ function Tools() {
           node.style.transform = `translate(-50%, -50%) translate(${
             x * radius
           }px, ${y * radius}px) scale(${0.6 + depth * 0.5})`;
-          node.style.opacity = String(0.3 + depth * 0.7);
+          node.style.opacity = String(0.4 + depth * 0.6);
           node.style.zIndex = String(Math.round(depth * 100));
+
+          const allowed = !activeRef.current || tools[i].group === activeRef.current;
+          if (allowed && depth > frontDepth) {
+            front = i;
+            frontDepth = depth;
+          }
         });
+
+        setFocus(hovered.current ?? front);
       };
 
       gsap.ticker.add(render);
@@ -170,7 +217,7 @@ function Tools() {
           duration: 0.8,
           stagger: 0.1,
           ease: "power3.out",
-          scrollTrigger: { trigger: sectionRef.current, start: "top 70%", once: true },
+          scrollTrigger: { trigger: section, start: "top 70%", once: true },
         });
 
         gsap.from(stage, {
@@ -236,70 +283,85 @@ function Tools() {
 
   return (
     <section className={styles.tools} id="tools" ref={sectionRef}>
-      <div className={styles.layout}>
-        <div className={styles.info}>
-          <header className={styles.header}>
-            <p>02 TOOLS</p>
-            <h2>WHAT I WORK WITH</h2>
-            <span className={styles.description}>
-              A collection of technologies and creative tools I use to bring ideas to life.
-            </span>
-          </header>
+      <canvas className={styles.sky} ref={skyRef} aria-hidden="true" />
 
-          <div className={styles.filters}>
-            {(["development", "design"] as Group[]).map((group) => (
-              <button
-                type="button"
-                key={group}
-                aria-pressed={active === group}
-                onClick={() => setActive(active === group ? null : group)}
-              >
-                {group.toUpperCase()}
-              </button>
-            ))}
-          </div>
+      <div className={styles.intro}>
+        <header className={styles.header}>
+          <p>02 TOOLS</p>
+          <h2>WHAT I WORK WITH</h2>
+        </header>
 
-          <p className={styles.hint}>DRAG TO SPIN THE GLOBE ↗</p>
-        </div>
-
-        <div
-          className={styles.stage}
-          ref={stageRef}
-          tabIndex={0}
-          aria-label="Globe of tools. Drag or use the arrow keys to rotate."
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerEnd}
-          onPointerCancel={onPointerEnd}
-          onKeyDown={onKeyDown}
-        >
-          <canvas ref={canvasRef} aria-hidden="true" />
-
-          <ul>
-            {tools.map((tool, i) => (
-              <li
-                key={tool.name}
-                ref={(node) => {
-                  nodeRefs.current[i] = node;
-                }}
-              >
-                <div
-                  className={`${styles.tool} ${
-                    active && active !== tool.group ? styles.dimmed : ""
-                  }`}
-                  onPointerEnter={() => (hovering.current = true)}
-                  onPointerLeave={() => (hovering.current = false)}
-                >
-                  <span className={styles.tile}>
-                    <img src={tool.icon} alt="" draggable={false} />
-                  </span>
-                  <span className={styles.name}>{tool.name}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
+        <div className={styles.filters}>
+          {(["development", "design"] as Group[]).map((group) => (
+            <button
+              type="button"
+              key={group}
+              aria-pressed={active === group}
+              onClick={() => setActive(active === group ? null : group)}
+            >
+              {group.toUpperCase()}
+            </button>
+          ))}
         </div>
       </div>
+
+      <div
+        className={styles.stage}
+        ref={stageRef}
+        tabIndex={0}
+        aria-label="Globe of tools. Drag or use the arrow keys to rotate."
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+        onKeyDown={onKeyDown}
+      >
+        <canvas ref={canvasRef} aria-hidden="true" />
+
+        <ul>
+          {tools.map((tool, i) => (
+            <li
+              key={tool.name}
+              ref={(node) => {
+                nodeRefs.current[i] = node;
+              }}
+            >
+              <div
+                className={`${styles.tool} ${
+                  active && active !== tool.group ? styles.dimmed : ""
+                }`}
+                style={{ "--glow": tool.color } as React.CSSProperties}
+                data-focus={focus === i}
+                onPointerEnter={() => (hovered.current = i)}
+                onPointerLeave={() => (hovered.current = null)}
+              >
+                <span className={styles.tile}>
+                  <span className={styles.glow}>
+                    {/* the svg is used as a stencil, so black logos can be any color */}
+                    <span
+                      className={styles.icon}
+                      style={{
+                        maskImage: `url("${tool.icon}")`,
+                        WebkitMaskImage: `url("${tool.icon}")`,
+                      }}
+                    />
+                  </span>
+                </span>
+                <span className={styles.name}>{tool.name}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <aside
+        className={styles.callout}
+        style={{ "--glow": tools[focus].color } as React.CSSProperties}
+      >
+        <p>{tools[focus].group.toUpperCase()}</p>
+        <h3>{tools[focus].name}</h3>
+
+      </aside>
     </section>
   );
 }

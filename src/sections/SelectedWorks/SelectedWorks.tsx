@@ -5,7 +5,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP, gsap } from "../../animations/gsap";
 import OrbitVisual from "../../components/OrbitVisual/OrbitVisual";
 import { projects } from "../../data/projects";
+import computerAidLogo from "../../assets/images/projects/computer_aid.png";
+import gearedUpLogo from "../../assets/images/projects/geared_up.png";
+import sdLogo from "../../assets/images/projects/SD_GreenBg.svg";
 import styles from "./SelectedWorks.module.css";
+
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -77,8 +81,6 @@ function SelectedWorks() {
             0
           );
 
-        // Entry bloom: a violet flash that continues the bridge and then
-        // melts away as the first project slides in.
         if (bloomRef.current) {
           timeline.fromTo(
             bloomRef.current,
@@ -363,6 +365,22 @@ function SelectedWorks() {
                     symbol={project.symbol}
                     glow={project.glow}
                     dot={project.dot}
+                    logo={
+                      project.slug === "computer-aid"
+                        ? computerAidLogo
+                        : project.slug === "gearedup"
+                          ? gearedUpLogo
+                          : project.slug === "subdiverse"
+                            ? sdLogo
+                            : undefined
+                    }
+                    logoVariant={
+                      project.slug === "computer-aid"
+                        ? "computerAid"
+                        : project.slug === "gearedup"
+                          ? "gearedup"
+                          : "default"
+                    }
                   />
                 </Link>
 

@@ -7,6 +7,8 @@ interface OrbitVisualProps {
   symbol: string;
   glow: string;
   dot: string;
+  logo?: string;
+  logoVariant?: "computerAid" | "gearedup" | "default";
   /** small text at the bottom; swaps to `cue` on hover */
   note?: string;
   cue?: string;
@@ -17,6 +19,8 @@ function OrbitVisual({
   symbol,
   glow,
   dot,
+  logo,
+  logoVariant = "default",
   note = "VISUAL PLACEHOLDER",
   cue,
 }: OrbitVisualProps) {
@@ -117,7 +121,23 @@ function OrbitVisual({
         <i className={styles.dot} />
       </span>
 
-      <span className={styles.core}>{symbol}</span>
+      <span className={styles.core}>
+        {logo ? (
+          <img
+            src={logo}
+            alt=""
+            className={`${styles.logo} ${
+              logoVariant === "computerAid"
+                ? styles.logoComputerAid
+                : logoVariant === "gearedup"
+                  ? styles.logoGearedup
+                  : ""
+            }`}
+          />
+        ) : (
+          symbol
+        )}
+      </span>
 
       <span className={styles.note}>
         <span className={styles.noteText}>{note}</span>

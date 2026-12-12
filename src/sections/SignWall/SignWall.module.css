@@ -1,0 +1,535 @@
+/* =====================================
+   FULL-BLEED GRAFFITI WALL
+===================================== */
+
+.wall {
+  --font-marker: "Permanent Marker", "Segoe Print", "Marker Felt", cursive;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  container-type: inline-size;
+  padding: clamp(2rem, 4vh, 3.5rem) clamp(1.5rem, 4vw, 3.5rem);
+  background:
+    radial-gradient(circle at 75% 25%, rgba(109, 53, 242, 0.16), transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(200, 255, 46, 0.09), transparent 50%),
+    #0b0b0e;
+  color: var(--color-paper, #f1eee7);
+  font-family: var(--font-body, sans-serif);
+  user-select: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Subtle Concrete Grid & Ghosted Street Layer ---------- */
+
+.gridOverlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, #000 55%, transparent 100%);
+  pointer-events: none;
+}
+
+.ghostLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ghost1,
+.ghost2,
+.ghost3 {
+  position: absolute;
+  font-family: var(--font-marker);
+  color: rgba(255, 255, 255, 0.032);
+  white-space: nowrap;
+  line-height: 0.9;
+}
+
+.ghost1 {
+  top: 14%;
+  left: -2%;
+  font-size: clamp(5rem, 15vw, 15rem);
+  transform: rotate(-6deg);
+}
+
+.ghost2 {
+  bottom: 18%;
+  right: -3%;
+  font-size: clamp(3.5rem, 10vw, 10rem);
+  transform: rotate(4deg);
+}
+
+.ghost3 {
+  top: 52%;
+  left: 34%;
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 2vw, 1.75rem);
+  letter-spacing: 0.3em;
+  color: rgba(200, 255, 46, 0.06);
+  transform: rotate(-12deg);
+}
+
+/* ---------- Top Editorial HUD ---------- */
+
+.hudTop {
+  position: relative;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--color-acid, #c8ff2e);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+}
+
+.titleBlock h2 {
+  margin: 0;
+  font-family: var(--font-display, var(--font-marker));
+  font-size: clamp(2.4rem, 5.5vw, 5rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.metaBlock {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: rgba(241, 238, 231, 0.5);
+  pointer-events: auto;
+}
+
+.clearBtn {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(241, 238, 231, 0.22);
+  border-radius: 999px;
+  background: rgba(15, 15, 19, 0.6);
+  backdrop-filter: blur(8px);
+  color: var(--color-paper, #f1eee7);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.clearBtn:hover {
+  border-color: var(--color-acid, #c8ff2e);
+  background: var(--color-acid, #c8ff2e);
+  color: #0b0b0d;
+}
+
+/* ---------- Full-Bleed Canvas ---------- */
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+
+.empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 1rem;
+  color: rgba(241, 238, 231, 0.18);
+  font-family: var(--font-marker);
+  font-size: clamp(1.5rem, 3.5vw, 3rem);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* ---------- Positioned Items ---------- */
+
+.pos {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+}
+
+.posTag {
+  width: clamp(170px, 20cqw, 290px);
+}
+
+.posHello {
+  width: clamp(185px, 21cqw, 300px);
+}
+
+.posWas {
+  width: clamp(165px, 18cqw, 260px);
+}
+
+.pos:active {
+  cursor: grabbing;
+}
+
+.pos:focus-visible {
+  outline: 2px dashed var(--color-acid, #c8ff2e);
+  outline-offset: 8px;
+}
+
+.stk {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  transition: filter 180ms ease;
+}
+
+.pos:hover .stk {
+  filter: brightness(1.04);
+}
+
+/* 1. RAW GRAFFITI MARKER TAG (no box, pure ink on wall) */
+.graffitiTag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--bg);
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.85));
+}
+
+.graffitiName {
+  font-family: var(--font-marker);
+  font-size: calc(var(--fs) * 1.15cqw);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-shadow:
+    -2px -2px 0 #09090b,
+     2px -2px 0 #09090b,
+    -2px  2px 0 #09090b,
+     2px  2px 0 #09090b,
+     0    6px 18px color-mix(in srgb, var(--bg) 35%, transparent);
+}
+
+.graffitiDrip {
+  margin-top: 2cqw;
+  font-family: var(--font-mono);
+  font-size: 6.5cqw;
+  letter-spacing: 0.14em;
+  opacity: 0.8;
+}
+
+/* 2. STREET SLAP STICKER ("HELLO // MY NAME IS") */
+.slapTag {
+  display: block;
+  background: #f4f1ea;
+  border: 2px solid #0b0b0d;
+  box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.75);
+  clip-path: polygon(0 0, calc(100% - 10cqw) 0, 100% 10cqw, 100% 100%, 0 100%);
+}
+
+.slapHead {
+  display: block;
+  padding: 4.5cqw 5cqw 4cqw;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11cqw;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  border-bottom: 2px solid #0b0b0d;
+}
+
+.slapHead small {
+  font-size: 6.5cqw;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.slapBody {
+  display: block;
+  padding: 9cqw 4cqw 10cqw;
+  color: #0b0b0d;
+  font-family: var(--font-marker);
+  font-size: calc(var(--fs) * 1cqw);
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* 3. WHEATPASTE POSTER STAMP */
+.wheatpaste {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6cqw;
+  background: var(--bg);
+  color: var(--ink);
+  border: 2px solid #0b0b0d;
+  box-shadow: 7px 9px 0 rgba(0, 0, 0, 0.8);
+}
+
+.wpMeta {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 3cqw;
+  border-bottom: 1.5px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 6cqw;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.wpName {
+  display: block;
+  margin: 7cqw 0 5cqw;
+  font-family: var(--font-marker);
+  font-size: calc(var(--fs) * 1.05cqw);
+  line-height: 1.05;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.wpSub {
+  padding-top: 3cqw;
+  border-top: 1.5px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 6.5cqw;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-align: center;
+}
+
+/* Peel / Remove Button */
+.peel {
+  position: absolute;
+  top: -5cqw;
+  right: -5cqw;
+  display: grid;
+  place-items: center;
+  width: 14cqw;
+  height: 14cqw;
+  padding: 0;
+  border: 1.5px solid #f1eee7;
+  border-radius: 50%;
+  background: #0b0b0d;
+  color: #f1eee7;
+  font-size: 6.5cqw;
+  line-height: 1;
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 160ms ease, transform 160ms ease;
+  cursor: pointer;
+}
+
+.pos:hover .peel,
+.pos:focus-within .peel {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ---------- Floating Bottom Control Dock ---------- */
+
+.dock {
+  position: relative;
+  z-index: 60;
+  width: min(100%, 840px);
+  margin: 0 auto;
+}
+
+.dockInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.55rem 0.65rem 0.55rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(16, 16, 21, 0.78);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+}
+
+.inputWrap {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--color-paper, #f1eee7);
+  font-family: var(--font-marker);
+  font-size: 1.25rem;
+  outline: none;
+}
+
+.input::placeholder {
+  color: rgba(241, 238, 231, 0.35);
+}
+
+.inputError::placeholder {
+  color: #ff6b81;
+}
+
+.inputError {
+  animation: shake 340ms ease;
+}
+
+@keyframes shake {
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.toggle button {
+  padding: 0.42rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(241, 238, 231, 0.7);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.toggle button[aria-pressed="true"] {
+  background: var(--color-paper, #f1eee7);
+  color: #0b0b0d;
+  font-weight: 700;
+}
+
+.swatches {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.25rem;
+}
+
+.swatch {
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.swatch:hover {
+  transform: scale(1.15);
+}
+
+.swatch[aria-pressed="true"] {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 2px #101015, 0 0 0 3.5px var(--color-paper, #f1eee7);
+}
+
+.stick {
+  padding: 0.65rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-acid, #c8ff2e);
+  color: #0b0b0d;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.stick:hover {
+  transform: translateY(-1px) rotate(-1.5deg);
+  box-shadow: 0 6px 20px rgba(200, 255, 46, 0.35);
+}
+
+.stick:active {
+  transform: scale(0.96);
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 760px) {
+  .dockInner {
+    border-radius: 22px;
+    padding: 0.85rem;
+  }
+
+  .controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .peel {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inputError {
+    animation: none;
+  }
+
+  .stick,
+  .swatch,
+  .peel,
+  .stk {
+    transition: none;
+  }
+}

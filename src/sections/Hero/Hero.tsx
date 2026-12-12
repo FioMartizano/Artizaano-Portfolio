@@ -126,7 +126,6 @@ function Hero() {
 
       // Reduced motion skips all of this; the CSS shows a static layout instead.
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const wordmark = q(`.${styles.wordmark}`);
         const letterEls = q(`.${styles.letter}`);
         const description = q(`.${styles.description}`);
         const sticker = q(`.${styles.sticker}`);
@@ -152,56 +151,47 @@ function Hero() {
         });
 
         tl
-          // 1. "SCROLL" cue fades out
-          .to(cue, { autoAlpha: 0, duration: 0.15, ease: "none" }, 0)
+          // 1. Hide the scroll cue
+          .to(cue, {
+            autoAlpha: 0,
+            duration: 0.15,
+            ease: "none",
+          }, 0)
 
-          // 2. Letters lift off, starting from the middle letter
+          // 2. ARTIZAANO exits smoothly from the center outward
           .fromTo(
             letterEls,
-            { y: 0, opacity: 1, rotateX: 0, filter: "blur(0px)" },
             {
-              y: -140,
+              y: 0,
+              opacity: 1,
+              rotateX: 0,
+              filter: "blur(0px)",
+            },
+            {
+              y: -100,
               opacity: 0,
-              rotateX: 70,
-              filter: "blur(10px)",
+              rotateX: 25,
+              filter: "blur(6px)",
               duration: 0.45,
-              ease: "power2.in",
-              stagger: { each: 0.04, from: "center" },
-              immediateRender: false,
-            },
-            0.1
-          )
-
-          // 3. Description drifts up and fades
-          .fromTo(
-            description,
-            { autoAlpha: 1, y: 0 },
-            {
-              autoAlpha: 0,
-              y: -30,
-              duration: 0.35,
+              stagger: {
+                each: 0.035,
+                from: "center",
+              },
               ease: "none",
               immediateRender: false,
             },
             0.1
           )
 
-          // 4. Glitch beat as the wordmark breaks apart
-          .to(
-            wordmark,
-            {
-              x: -4,
-              skewX: -10,
-              textShadow: "4px 0 #6D35F2, -4px 0 #C8FF32",
-              duration: 0.05,
-              repeat: 3,
-              yoyo: true,
-              ease: "none",
-            },
-            0.35
-          )
+          // 3. Description fades out with the wordmark
+          .to(description, {
+            autoAlpha: 0,
+            y: -20,
+            duration: 0.3,
+            ease: "none",
+          }, 0.15)
 
-          // 5. Sticker slaps on at the center
+          // 4. Keep the original sticker entrance and peel timing
           .fromTo(
             sticker,
             { autoAlpha: 0, scale: 0.5, rotate: -16, y: 60 },
@@ -214,14 +204,14 @@ function Hero() {
               ease: "back.out(1.7)",
               immediateRender: false,
             },
-            0.45
+            0.18
           )
 
-          // 6. Once it has landed, it can be hovered and peeled
+          // 5. Once it has landed, it can be hovered and peeled
           .set(peelEl, { pointerEvents: "auto" }, 1)
           .to(hint, { autoAlpha: 1, y: 0, duration: 0.2, ease: "none" }, 1.05)
 
-          // 7. Hold, so there is time to play with the sticker before unpinning
+          // 6. Preserve the original hold before unpinning
           .to({}, { duration: 0.75 });
       });
 

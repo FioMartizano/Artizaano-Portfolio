@@ -16,7 +16,7 @@ import ar6 from "../../assets/images/archive/ar6.png";
 gsap.registerPlugin(ScrollTrigger);
 
 // Where "See Works" goes
-const SEE_WORKS_PATH = "/archive";
+const SEE_WORKS_PATH = "/archives";
 
 // Optional extras: import yours above, then add them here,
 // e.g. { logo, title, back }
