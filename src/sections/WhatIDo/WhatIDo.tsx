@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { useGSAP, gsap } from "../../animations/gsap";
@@ -197,6 +198,7 @@ function Cover({ entry }: { entry: Entry }) {
 }
 
 function WhatIDo() {
+  const location = useLocation();
   const sectionRef = useRef<HTMLElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -385,9 +387,19 @@ function WhatIDo() {
           </ul>
 
           {current.link && (
-            <a className={styles.pageLink} href={current.link.href} onClick={close}>
+            <Link
+              className={styles.pageLink}
+              to={current.link.href}
+              state={{
+                returnTo: {
+                  pathname: location.pathname,
+                  scrollY: window.scrollY,
+                },
+              }}
+              onClick={close}
+            >
               {current.link.label} →
-            </a>
+            </Link>
           )}
 
           <span className={styles.pageSparkle} aria-hidden="true">

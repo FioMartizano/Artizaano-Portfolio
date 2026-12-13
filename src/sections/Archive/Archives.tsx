@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent, SyntheticEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import styles from "./Archives.module.css";
 
 import artizaano1 from "../../assets/images/projects/artizaano_1.jpg";
@@ -390,6 +390,15 @@ function FloatingGallery({
 }
 
 function Archives() {
+    const location = useLocation();
+    const returnTo = location.state?.returnTo as
+        | { pathname: string; scrollY: number }
+        | undefined;
+    const homePath = returnTo?.pathname ?? "/";
+    const homeState = returnTo
+        ? { restoreScrollY: returnTo.scrollY }
+        : undefined;
+
     const [selected, setSelected] = useState<ArchiveItem | null>(null);
 
     useEffect(() => {
@@ -404,7 +413,7 @@ function Archives() {
     return (
         <main className={styles.archive}>
             <header className={styles.topbar}>
-                <Link to="/" className={styles.back}>← BACK TO HOME</Link>
+                <Link to={homePath} state={homeState} className={styles.back}>← BACK TO HOME</Link>
                 <span className={styles.archiveLabel}>PERSONAL ARCHIVE / 001</span>
             </header>
 
@@ -419,7 +428,7 @@ function Archives() {
 
             <footer className={styles.footer}>
                 <span>MORE TO COME — ALWAYS MAKING.</span>
-                <Link to="/">RETURN HOME ↑</Link>
+                <Link to={homePath} state={homeState}>RETURN HOME ↑</Link>
             </footer>
 
             {selected && (
