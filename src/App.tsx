@@ -1,5 +1,5 @@
-
-import { Routes, Route } from "react-router-dom";
+import { useLayoutEffect } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 
 import Hero from "./sections/Hero/Hero";
 import About from "./sections/About/About";
@@ -13,6 +13,18 @@ import Archives from "./sections/Archive/Archives";
 import Archive from "./sections/Archive/Archive";
 import WhatIDo from "./sections/WhatIDo/WhatIDo";
 import Contacts from "./sections/Contacts/Contacts";
+import BackButton from "./components/BackButton/BackButton";
+
+// Start every new page at the top instead of keeping the old scroll position
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
 
 function Home() {
   return (
@@ -33,11 +45,15 @@ function Home() {
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/projects/:slug" element={<ProjectDetail />} />
-      <Route path="/archives" element={<Archives />} />
-    </Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/projects/:slug" element={<><BackButton /><ProjectDetail /></>} />
+        <Route path="/archives" element={<Archives />} />
+        <Route path="/works" element={<><BackButton /><SelectedWorks /></>} />
+      </Routes>
+    </>
   );
 }
 

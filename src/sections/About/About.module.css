@@ -2,56 +2,86 @@
 .about {
     position: relative;
     isolation: isolate;
+    box-sizing: border-box;
     width: 100%;
     min-height: 100svh;
     overflow: clip;
-    padding: clamp(100px, 14vw, 190px) 5vw;
+    padding: clamp(60px, 7vw, 110px) 5vw;
     display: grid;
     place-items: center;
-    background:
-        radial-gradient(ellipse at 50% 48%, rgba(109, 53, 242, 0.14), transparent 48%),
-        radial-gradient(ellipse at 18% 82%, rgba(200, 255, 50, 0.045), transparent 38%),
-        var(--color-void);
+    background: var(--color-void);
     color: var(--color-paper);
 }
+/* text on the left, ID card on the right */
 .content {
     position: relative;
-    width: min(100%, 1120px);
+    width: min(100%, 1320px);
     margin-inline: auto;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     align-items: center;
-    text-align: center;
+    gap: clamp(32px, 5vw, 80px);
+    text-align: left;
 }
+.textSide { container-type: inline-size; min-width: 0; }
 .eyebrow {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 14px;
     margin: 0 0 clamp(22px, 3vw, 38px);
     color: var(--color-acid);
     font-size: 0.66rem;
     letter-spacing: 0.22em;
 }
+.eyebrowLine:last-child { display: none; }
 .eyebrowLine { display: block; width: clamp(22px, 4vw, 48px); height: 1px; background: currentColor; opacity: 0.65; }
 .intro { margin: 0 0 clamp(16px, 2.2vw, 28px); color: var(--color-muted); font-size: clamp(0.72rem, 1vw, 0.9rem); letter-spacing: 0.16em; font-weight: 500; }
-.title { width: 100%; margin: 0; font-family: var(--font-display); font-size: clamp(3.2rem, 9.2vw, 8.8rem); line-height: 0.86; letter-spacing: -0.065em; font-weight: 400; text-transform: uppercase; }
+.title { width: 100%; margin: 0; font-family: var(--font-display); font-size: clamp(2.2rem, 11cqw, 6.5rem); line-height: 0.95; letter-spacing: -0.065em; font-weight: 400; text-transform: uppercase; }
 .statementLine { display: block; white-space: nowrap; }
+.word { display: inline-block; perspective: 600px; }
+.char, .bob, .glyph { display: inline-block; }
+.glyph { transform-origin: 50% 100%; transition: color 0.2s, -webkit-text-stroke-color 0.2s; }
+.glyph[data-near] { color: var(--color-acid); -webkit-text-stroke-color: var(--color-acid); }
+.accent .glyph[data-near] { color: var(--color-paper); }
+/* "MOVE" never sits still */
+.wave .bob { animation: wave 1.8s ease-in-out infinite; }
+@keyframes wave { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 0 -0.12em; } }
 .secondLine, .lastLine { margin-top: 0.12em; }
 .accent { color: var(--color-acid); }
 .outline { color: transparent; -webkit-text-stroke: 1px rgba(242, 240, 233, 0.7); }
+/* the ID card */
+.showcase { display: flex; justify-content: center; min-width: 0; }
+.cardSide { width: min(100%, 620px); }
 .body { width: min(100%, 560px); margin: clamp(30px, 4vw, 48px) 0 0; color: var(--color-muted); font-size: clamp(0.84rem, 1.15vw, 0.98rem); line-height: 1.85; text-wrap: pretty; }
 .bottomNote { display: flex; gap: 10px; align-items: center; margin: clamp(34px, 5vw, 56px) 0 0; color: var(--color-muted); font-size: 0.61rem; letter-spacing: 0.19em; }
 .bottomNote span { color: var(--color-acid); }
-@media (max-width: 700px) {
-    .about { min-height: 88svh; padding: 100px 6vw; }
-    .title { font-size: clamp(2.65rem, 10.8vw, 5.4rem); letter-spacing: -0.06em; }
-    .body { max-width: 44ch; }
+/* tablets and phones: card goes under the text */
+@media (max-width: 900px) {
+    .about { padding: 90px 6vw 60px; }
+    .content { grid-template-columns: minmax(0, 1fr); gap: 48px; text-align: center; }
+    .eyebrow { justify-content: center; }
+    .eyebrowLine:last-child { display: block; }
+    .body { max-width: 44ch; margin-inline: auto; }
+    .bottomNote { justify-content: center; }
 }
 @media (max-width: 420px) {
-    .title { font-size: clamp(2.35rem, 10.4vw, 3.3rem); }
     .eyebrow { font-size: 0.58rem; letter-spacing: 0.16em; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .eyebrow, .intro, .statementLine, .body, .bottomNote { opacity: 1; filter: none; transform: none; }
+    .wave .bob { animation: none; }
+}
+
+/* Glows fade out before the top and bottom edges, so there is no visible line between sections */
+.about::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 48%, rgba(109, 53, 242, 0.14), transparent 48%),
+        radial-gradient(ellipse at 18% 68%, rgba(200, 255, 50, 0.045), transparent 38%);
+    -webkit-mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent);
+    mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent);
 }

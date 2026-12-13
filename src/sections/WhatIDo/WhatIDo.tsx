@@ -55,10 +55,10 @@ const entries: Entry[] = [
     greeting: "Dear diary,",
     paragraphs: [
       "Today I designed another website. I'm more on the UI/UX side of web design: I care about how a page feels to use, how it flows, and how it looks while you do.",
-      "I use AI to help me build faster, but the ideas, the layout and the little details are still mine.",
+      "I do use AI tools to help me with the development process, but I do the creative work myself.",
     ],
     tags: ["UI/UX", "AI-assisted", "Figma", "Framer"],
-    link: { href: "#works", label: "See my projects" },
+    link: { href: "/works", label: "See my projects" },
     stickers: [
       { kind: "image", src: helloWorld, w: 58, x: 2, y: 27, rot: -6 },
       { kind: "image", src: ticket, w: 48, x: 38, y: 66, rot: 5 },
@@ -80,7 +80,7 @@ const entries: Entry[] = [
       "Colors, type, logos, how a brand feels everywhere it shows up. I'm trying things out one small project at a time, starting with my own.",
     ],
     tags: ["Still learning", "Identity", "Illustrator"],
-    link: { href: "#archive", label: "See the archive" },
+    link: { href: "/archives", label: "See the archive" },
     stickers: [
       { kind: "image", src: smiley, w: 50, x: 4, y: 29, rot: -10 },
       { kind: "image", src: ticket, w: 52, x: 42, y: 44, rot: 7 },
@@ -101,7 +101,7 @@ const entries: Entry[] = [
       "And there's more than that: posters, layouts and small visual experiments, whatever I feel like trying that day.",
     ],
     tags: ["Typography", "Motion design", "Experiments"],
-    link: { href: "#archive", label: "See the archive" },
+    link: { href: "/archives", label: "See the archive" },
     stickers: [
       { kind: "image", src: bringMe, w: 64, x: 2, y: 25, rot: -5 },
       { kind: "round", text: "Aa", tone: "accent", x: 62, y: 30, rot: 10 },
@@ -121,7 +121,7 @@ const entries: Entry[] = [
       "Illustrations, characters, colors I can't use anywhere else. A lot of it ends up in my archive.",
     ],
     tags: ["Illustration", "Procreate", "Characters"],
-    link: { href: "#archive", label: "See the archive" },
+    link: { href: "/archives", label: "See the archive" },
     stickers: [
       { kind: "image", src: lawrence, w: 42, x: 4, y: 26, rot: -7 },
       { kind: "image", src: helloWorld, w: 46, x: 44, y: 50, rot: 8 },

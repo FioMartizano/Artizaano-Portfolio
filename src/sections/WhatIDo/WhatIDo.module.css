@@ -10,10 +10,9 @@
   box-sizing: border-box;
   width: 100%;
   overflow: hidden;
-  padding: clamp(5rem, 12vh, 9rem) 6vw clamp(5rem, 12vh, 8rem);
-  background:
-    radial-gradient(ellipse 60% 50% at 50% 60%, rgba(109, 53, 242, 0.16), transparent 70%),
-    var(--color-void);
+  padding: clamp(3rem, 6vh, 5rem) 6vw clamp(5rem, 12vh, 8rem);
+  isolation: isolate;
+  background: var(--color-void);
   color: var(--color-paper);
   font-family: var(--font-body);
 }
@@ -38,6 +37,18 @@
   font-weight: 400;
   letter-spacing: normal;
   line-height: 1;
+}
+
+/* The glow fades out before the edges, so it blends into the sections around it */
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(109, 53, 242, 0.16), transparent 70%);
+  -webkit-mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent);
+  mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent);
 }
 
 /* ---------- the shelf ---------- */
